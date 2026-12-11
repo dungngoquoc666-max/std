@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClinicCare - Đặt lịch khám bệnh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="#dat-lich"><span>+</span> ClinicCare</a>
+    <nav>
+      <a href="#dat-lich">Đặt lịch</a>
+      <a href="#tra-cuu">Tra cứu</a>
+      <a href="#thong-ke">Thống kê</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Giao diện 1: Đặt lịch -->
+    <section id="dat-lich" class="view booking">
+      <aside>
+        <h1>Đặt lịch khám, không cần xếp hàng</h1>
+        <p>Điền thông tin và lưu lại mã lịch hẹn để tra cứu.</p>
+        <svg viewBox="0 0 320 170" role="img" aria-label="Phòng khám">
+          <circle cx="270" cy="30" r="20" fill="#ffd166"/>
+          <g fill="#fff"><rect x="80" y="45" width="160" height="95" rx="8"/><rect x="135" y="18" width="50" height="45" rx="8"/></g>
+          <path d="M153 25h14v10h10v14h-10v10h-14V49h-10V35h10z" fill="#f26a4b"/>
+          <g fill="#9fdcd5"><rect x="96" y="65" width="28" height="22" rx="4"/><rect x="196" y="65" width="28" height="22" rx="4"/><rect x="96" y="101" width="28" height="22" rx="4"/><rect x="196" y="101" width="28" height="22" rx="4"/></g>
+          <rect x="143" y="92" width="34" height="48" rx="4" fill="#0b6e75"/>
+          <path d="M50 115v25M274 118v22" stroke="#fff" stroke-width="4"/>
+          <g fill="#7ee0b8"><circle cx="50" cy="105" r="23"/><circle cx="274" cy="108" r="18"/></g>
+          <path class="pulse" d="M0 153h90l10-12 14 24 12-36 12 24h182" fill="none" stroke="#ffd166" stroke-width="3"/>
+        </svg>
+        <dl><div><dt>☀️ Buổi sáng</dt><dd>08:00 - 11:30</dd></div><div><dt>🌙 Buổi chiều</dt><dd>13:30 - 17:00</dd></div></dl>
+      </aside>
+      <form id="bookingForm" class="panel" novalidate>
+        <label class="field">Họ tên bệnh nhân *<input name="name" autocomplete="name" placeholder="Nguyễn Văn A"><small></small></label>
+        <label class="field">Số điện thoại *<input name="phone" type="tel" maxlength="10" placeholder="0912345678"><small></small></label>
+        <label class="field full">Email *<input name="email" type="email" placeholder="ten@email.com"><small></small></label>
+        <fieldset class="field full"><legend>Khoa khám *</legend><div id="deptChoices" class="choices"></div><small></small></fieldset>
+        <label class="field full">Ngày khám *<input name="date" type="date"><small></small></label>
+        <fieldset class="field full"><legend>Khung giờ *</legend><div id="slotChoices" class="choices slots"></div><small></small><em id="slotHint"></em></fieldset>
+        <label class="field full">Triệu chứng *<textarea name="symptom" rows="3" placeholder="Ví dụ: ho, sốt nhẹ 2 ngày nay"></textarea><small></small></label>
+        <button class="btn full">Đặt lịch</button>
+      </form>
+    </section>
+
+    <!-- Giao diện 2: Tra cứu & quản lý -->
+    <section id="tra-cuu" class="view">
+      <h2>Quản lý lịch hẹn</h2>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Tìm theo SĐT hoặc mã lịch hẹn">
+        <select id="statusFilter"><option value="">Tất cả trạng thái</option></select>
+        <button id="sortBtn" class="btn ghost"></button>
+      </div>
+      <table>
+        <thead><tr><th>Mã lịch hẹn</th><th>Họ tên</th><th>Số điện thoại</th><th>Khoa</th><th>Ngày giờ khám</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+
+    <!-- Giao diện 3: Thống kê -->
+    <section id="thong-ke" class="view">
+      <h2>Bảng điều khiển phòng khám</h2>
+      <div id="stats" class="stats"></div>
+      <div class="two">
+        <div class="panel"><h3>Tỷ lệ trạng thái</h3><div id="donut" class="donut"></div>
+          <div class="legend"><span class="badge pending">Chờ</span><span class="badge confirmed">Xác nhận</span><span class="badge cancelled">Hủy</span></div></div>
+        <div class="panel"><h3>Lượt đặt theo khoa</h3><div id="chart"></div></div>
+        <div class="panel"><h3>Lịch khám 7 ngày tới</h3><ul id="upcoming"></ul></div>
+      </div>
+      <button id="exportBtn" class="btn">Xuất file CSV</button>
+      <button id="sampleBtn" class="btn ghost">Thêm dữ liệu mẫu</button>
+    </section>
+  </main>
+
+  <dialog id="modal">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="actions">
+      <button id="modalCancel" class="btn ghost">Quay lại</button>
+      <button id="modalOk" class="btn">Đóng</button>
+    </div>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
